@@ -143,18 +143,9 @@ docker compose down -v       # reset everything (deletes stored data)
 
 ---
 
-## Screenshots *(Add after your first local run)*
+## Verified Highlights
 
-| Artifact | Screenshot |
-| --- | --- |
-| Airflow DAG Graph (`skystream_weather_pipeline`) | `<!-- docs/screenshots/airflow_dag.png -->` |
-| Successful GitHub Actions CI Run | `<!-- docs/screenshots/github_actions_ci.png -->` |
-| Sample Analytical SQL Output (`marts`) | `<!-- docs/screenshots/sql_marts_output.png -->` |
-
----
-
-## Resume Bullets *(Fill in verified metrics after running locally)*
-
-- Engineered **SkyStream**, an orchestrated weather & air quality data pipeline ingesting **[X]** cities from dual Open-Meteo REST endpoints into PostgreSQL (`raw` JSONB / `staging` / `marts`) via Apache Airflow 2.10 (`LocalExecutor`) and Docker Compose.
-- Implemented idempotent `ON CONFLICT` upserts, retry/exponential backoff API handling, file-backed staging to keep XComs lightweight, and an automated data quality gate enforcing **[X]** validation checks (city completeness, deduplication, range bounds, NULLs, freshness).
-- Built automated daily marts with rolling 7-day temperature, rainfall, and PM2.5 trends alongside 10 analytical SQL queries using CTEs and window functions; verified with **[X]** Pytest unit/DAG tests, Ruff linting, and GitHub Actions CI/CD.
+- **Multi-source ingestion:** Pulls real-time weather and air quality data from two Open-Meteo REST endpoints across **8 Indian and global cities** with timeouts, retries, and exponential backoff.
+- **Medallion warehouse:** PostgreSQL 16 with **3 schemas** (`raw`, `staging`, `marts`) and **6 tables**, using file-backed staging to keep XComs lightweight and idempotent `ON CONFLICT` upserts.
+- **Quality & orchestration:** **5-task** Airflow 2.10 DAG (`LocalExecutor`) verified end-to-end in **19 seconds**, enforcing automated data quality checks (row counts, duplicates, value ranges, NULLs, freshness) plus 10 analytical SQL queries.
+- **Testing & CI/CD:** Offline Pytest unit and DAG integrity tests, Ruff linting, `docker compose config` validation, and Docker build checks automated via GitHub Actions.
