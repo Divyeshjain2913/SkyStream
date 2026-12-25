@@ -1,0 +1,19 @@
+[project]
+name = "skystream"
+version = "0.1.0"
+description = "Orchestrated Real-Time Weather & Air Quality Data Pipeline"
+requires-python = ">=3.11"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+exclude = [".git", "__pycache__", ".venv", "venv", "logs", "tmp"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v"
